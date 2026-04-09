@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi RAG Local</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <h1>Consultor de PDFs Inteligente</h1>
+    <div class="upload-container-wrapper">
+      <img
+        src="/static/arbitro.png"
+        alt="Decoración izquierda"
+        class="side-image, flip"
+      />
+
+      <div class="upload-section">
+        <div class="drop-zone" id="dropZone">
+          <label for="pdfFile" class="drop-zone-content">
+            <p class="drop-text" id="uploadStatus">
+              Archivo 'Reglas_Monopoly.pdf' procesado e indexado con éxito.
+            </p>
+
+            <div class="import-button-container">
+              <span class="custom-import-btn">SELECCIONAR ARCHIVO</span>
+            </div>
+
+            <input
+              type="file"
+              id="pdfFile"
+              accept=".pdf"
+              onchange="updateFileName()"
+              hidden
+            />
+          </label>
+        </div>
+
+        <button class="index-btn" onclick="uploadFile()">
+          Indexar Documento
+        </button>
+      </div>
+
+      <img
+        src="/static/arbitro.png"
+        alt="Decoración derecha"
+        class="side-image"
+      />
+    </div>
+    <hr />
+
+    <div class="chat-section">
+      <h3>Haz una pregunta</h3>
+      <div id="chatBox" class="chat-box"></div>
+      <div class="input-group">
+        <input
+          type="text"
+          id="userQuery"
+          placeholder="¿Qué dice el documento sobre...?"
+        />
+        <button onclick="askQuestion()">Preguntar</button>
+      </div>
+    </div>
+    <script src="/static/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+backend/RAGenv/
+RAGenv/
+.env
+**/__pycache__/
+*.pyc
+backend/temp_files/
